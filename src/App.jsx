@@ -22,7 +22,13 @@ function App() {
     <>
       <Header />
       <UserInput userInput={userInput} onChange={handleChange} />
-      <Results userInput={userInput} />
+      {userInput.duration >= 1 && Number.isInteger(userInput.duration) ? (
+  <Results userInput={userInput} />
+) : (
+  <p className="center">
+    Please enter a valid duration of at least 1 whole year.
+  </p>
+)}
     </>
   );
 }
